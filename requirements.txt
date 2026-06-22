@@ -1,0 +1,4 @@
+dash>=2.16
+plotly>=5.18
+duckdb>=0.10
+pandas>=2.0
