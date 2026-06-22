@@ -458,16 +458,6 @@ def update_top5(n_clicks, gemeente, jaar_range, view):
 
 
 @callback(
-    Output("compare-gems", "value"),
-    Input("compare-gems",  "value"),
-)
-def limit_compare_gemeenten(gemeenten):
-    if not gemeenten:
-        return gemeenten
-    return gemeenten[:4]
-
-
-@callback(
     Output("chart-compare", "figure"),
     Input("apply-filters", "n_clicks"),
     Input("apply-compare", "n_clicks"),
@@ -478,6 +468,9 @@ def limit_compare_gemeenten(gemeenten):
 def update_compare(n_apply_filters, n_apply_compare, gemeenten, crime, jaar_range):
     if not gemeenten:
         return go.Figure()
+
+    # Guardrail: compare at most 4 gemeenten.
+    gemeenten = gemeenten[:4]
 
     jmin, jmax = jaar_range
     con = get_con()
